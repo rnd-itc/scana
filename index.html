@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تنفس في الجسم — مسح جسدي موجّه</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-y:scroll;overflow-x:hidden}body{font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;background:linear-gradient(160deg,#E8F6F8 0%,#FDE8EE 30%,#E8EEF8 60%,#F8F4E4 100%);color:#2A2A3A;overflow-x:hidden;min-height:100vh}
+:root{--sage:#1A8A8A;--sage-s:#40B0B0;--sage-p:#B0E0E0;--dusk:#B03060;--dusk-s:#D06888;--warm:#C8A020;--warm-p:#F0E0A0;--sky:#1848A0;--cream:#FFFFFF;--stone:#5A5A70;--text:#2A2A3A;--bfill:#F0E8E0;--bstroke:#8890A8;--serif:'Noto Naskh Arabic',serif;--sans:'Noto Kufi Arabic',sans-serif}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arrowBob{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes softB{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.app{max-width:640px;margin:0 auto;padding-bottom:24px}
+.hero{padding:32px 24px 12px;text-align:center}
+.hero h1{font-family:var(--sans);font-size:30px;font-weight:700;color:var(--sky)}.hero h1 span{color:var(--dusk)}
+.hero p{color:var(--stone);font-size:16px;line-height:1.7;margin-top:6px}
+.sel-row{display:flex;gap:6px;padding:0 16px;margin-bottom:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.sel-label{font-size:14px;color:var(--stone);font-weight:600;margin-left:4px}
+.sel-btn{padding:9px 16px;border-radius:20px;font-size:14px;font-weight:600;font-family:var(--sans);cursor:pointer;border:1.5px solid rgba(24,72,160,.2);background:var(--cream);color:var(--sky);transition:all .2s;outline:none}
+.sel-btn:active{transform:scale(.95)}.sel-btn.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.sel-sit .sel-btn{border-color:rgba(200,160,32,.2);color:var(--warm)}.sel-sit .sel-btn.on{background:var(--warm);border-color:var(--warm);color:#fff}
+.mc{margin:10px 14px;background:var(--cream);border-radius:24px;padding:20px 16px 24px;box-shadow:0 4px 24px rgba(26,138,138,.06);border:1px solid rgba(26,138,138,.08)}
+.scan-row{display:flex;gap:12px;align-items:flex-start}
+.body-col{flex-shrink:0;width:140px;position:relative}.body-wrap{position:relative;width:140px}
+.body-wrap svg.bsvg{display:block;width:140px;height:auto}
+.action-col{flex:1;min-width:0}
+.glow{pointer-events:none;opacity:0;transition:opacity .5s}.glow.on{opacity:1}
+.atag{position:absolute;white-space:nowrap;font-size:13px;font-weight:600;color:var(--sky);background:rgba(255,255,255,.95);padding:5px 14px;border-radius:12px;box-shadow:0 2px 10px rgba(24,72,160,.15);display:none;animation:arrowBob 2s ease-in-out infinite;z-index:10;pointer-events:none}
+.atag.show{display:block}
+.inst{padding:16px;background:linear-gradient(135deg,rgba(26,138,138,.05),rgba(176,48,96,.04));border-radius:18px;border:1px solid rgba(26,138,138,.1);min-height:80px;transition:all .3s}
+.inst.breathe{animation:softB 5s ease-in-out infinite}
+.inst-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.inst-i{font-size:36px;flex-shrink:0}
+.inst-t{font-family:var(--sans);font-size:20px;font-weight:700;color:var(--sky)}
+.inst-b{font-size:16px;line-height:2;color:var(--text);white-space:pre-line}
+.inst-c{margin-top:12px;padding:14px 18px;text-align:center;background:rgba(26,138,138,.07);border-radius:14px;font-family:var(--serif);font-size:17px;color:var(--sage);line-height:1.8}
+.inst-n{margin-top:8px;text-align:center;font-family:var(--sans);font-size:40px;font-weight:700;color:var(--dusk)}
+.ctrls{display:flex;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap}
+.cb{padding:14px 28px;border-radius:16px;font-size:16px;font-family:var(--sans);font-weight:600;cursor:pointer;border:none;outline:none;transition:all .2s}
+.cb:active{transform:scale(.96)}
+.cb-p{background:linear-gradient(135deg,var(--sage),#148080);color:#fff;box-shadow:0 3px 12px rgba(26,138,138,.3)}
+.cb-n{background:rgba(26,138,138,.06);color:var(--sage);border:1.5px solid var(--sage-p)}
+.cb-r{background:rgba(200,160,32,.06);color:var(--warm);border:1.5px solid rgba(200,160,32,.15)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dt{width:11px;height:11px;border-radius:50%;border:2px solid rgba(26,138,138,.2);background:transparent;transition:all .4s}
+.dt.now{background:var(--dusk);border-color:var(--dusk);transform:scale(1.3)}.dt.dn{background:var(--sage-s);border-color:var(--sage-s)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:12px 14px 0}
+.ch{padding:9px 16px;border-radius:14px;font-size:14px;font-family:var(--sans);cursor:pointer;border:1px solid rgba(26,138,138,.15);background:var(--cream);color:var(--stone);transition:all .2s;outline:none}
+.ch:active{transform:scale(.95)}.ch.sl{background:var(--dusk);color:#fff;border-color:var(--dusk)}.ch.ok{background:rgba(26,138,138,.1);color:var(--sage);border-color:var(--sage-s)}
+.footer{padding:18px 16px 24px;text-align:center;margin-top:12px}.footer p{color:var(--stone);font-size:13px;line-height:1.8;opacity:.5}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--sage);color:#fff;padding:10px 22px;border-radius:14px;font-size:15px;z-index:2000;transition:transform .35s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(26,138,138,.2)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:420px){.hero h1{font-size:24px}.body-col{width:110px}.body-wrap{width:110px}.body-wrap svg.bsvg{width:110px}.sel-btn{padding:7px 11px;font-size:12px}.inst-t{font-size:17px}.inst-b{font-size:14px}.cb{padding:12px 20px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header class="hero"><h1>🧘 تنفس <span>في الجسم</span></h1><p>مسح جسدي موجّه — نستكشف الأحاسيس، ننتبه، ونتنفس</p></header>
+<div class="sel-row"><span class="sel-label">👤</span>
+  <button class="sel-btn on" onclick="sA('child',this)">🧒 أطفال</button>
+  <button class="sel-btn" onclick="sA('teen',this)">🧑 مراهقون</button>
+  <button class="sel-btn" onclick="sA('adult',this)">🧑‍🦱 بالغون</button>
+  <button class="sel-btn" onclick="sA('elder',this)">👵 أجداد</button>
+</div>
+<div class="sel-row sel-sit"><span class="sel-label">🎯</span>
+  <button class="sel-btn on" onclick="sS('stress',this)">😰 توتر</button>
+  <button class="sel-btn" onclick="sS('alarm',this)">🚨 صافرة</button>
+  <button class="sel-btn" onclick="sS('sleep',this)">🌙 نوم</button>
+  <button class="sel-btn" onclick="sS('calm',this)">🌿 هدوء</button>
+</div>
+<div class="mc"><div class="scan-row">
+  <div class="body-col"><div class="body-wrap" id="bw">
+    <svg class="bsvg" viewBox="0 0 200 440" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="sg"><stop offset="0%" stop-color="#F8EDE4"/><stop offset="100%" stop-color="#EAD8C8"/></radialGradient><radialGradient id="gg"><stop offset="0%" stop-color="#1A8A8A" stop-opacity=".45"/><stop offset="100%" stop-color="#1A8A8A" stop-opacity="0"/></radialGradient><filter id="sh"><feGaussianBlur stdDeviation="2.5" in="SourceAlpha" result="b"/><feOffset dy="2"/><feFlood flood-color="#000" flood-opacity=".05"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="ah" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5" fill="none" stroke="var(--sky)" stroke-width="1" stroke-linecap="round"/></marker></defs>
+      <circle class="glow" id="g-head" cx="100" cy="44" r="36" fill="url(#gg)"><animate attributeName="r" values="32;38;32" dur="3s" repeatCount="indefinite"/></circle>
+      <circle class="glow" id="g-neck" cx="100" cy="84" r="18" fill="url(#gg)"><animate attributeName="r" values="16;20;16" dur="3s" repeatCount="indefinite"/></circle>
+      <circle class="glow" id="g-shoulders" cx="100" cy="105" r="48" fill="url(#gg)"><animate attributeName="r" values="44;50;44" dur="3s" repeatCount="indefinite"/></circle>
+      <circle class="glow" id="g-chest" cx="100" cy="142" r="34" fill="url(#gg)"><animate attributeName="r" values="30;36;30" dur="3s" repeatCount="indefinite"/></circle>
+      <circle class="glow" id="g-belly" cx="100" cy="198" r="32" fill="url(#gg)"><animate attributeName="r" values="28;34;28" dur="3s" repeatCount="indefinite"/></circle>
+      <ellipse class="glow" id="g-hands" cx="100" cy="188" rx="72" ry="30" fill="url(#gg)"><animate attributeName="rx" values="68;76;68" dur="3s" repeatCount="indefinite"/></ellipse>
+      <ellipse class="glow" id="g-legs" cx="100" cy="320" rx="36" ry="60" fill="url(#gg)"><animate attributeName="ry" values="56;64;56" dur="3s" repeatCount="indefinite"/></ellipse>
+      <ellipse class="glow" id="g-feet" cx="103" cy="410" rx="42" ry="14" fill="url(#gg)"><animate attributeName="ry" values="12;16;12" dur="3s" repeatCount="indefinite"/></ellipse>
+      <g filter="url(#sh)">
+        <ellipse cx="100" cy="44" rx="28" ry="32" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <path d="M72 36 Q72 16 100 14 Q128 16 128 36" fill="none" stroke="#B8946E" stroke-width="1.8" stroke-linecap="round" opacity=".25"/>
+        <ellipse cx="88" cy="40" rx="3" ry="2.2" fill="#6A5A4E" opacity=".45"/><ellipse cx="112" cy="40" rx="3" ry="2.2" fill="#6A5A4E" opacity=".45"/>
+        <path d="M92 52 Q100 57 108 52" fill="none" stroke="var(--warm)" stroke-width="1.3" stroke-linecap="round" opacity=".35"/>
+        <circle cx="80" cy="48" r="5" fill="var(--dusk)" opacity=".15"/><circle cx="120" cy="48" r="5" fill="var(--dusk)" opacity=".15"/>
+        <rect x="90" y="74" width="20" height="18" rx="8" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+        <path d="M66 94 Q60 94 58 104 L54 170 Q52 200 58 230 L66 240 Q80 248 100 248 Q120 248 134 240 L142 230 Q148 200 146 170 L142 104 Q140 94 134 94 Z" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <path d="M58 104 Q44 110 36 140 Q30 160 28 178 Q26 190 30 196 Q34 200 38 196 L44 176 Q48 156 56 140" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <ellipse cx="34" cy="196" rx="10" ry="8" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+        <path d="M142 104 Q156 110 164 140 Q170 160 172 178 Q174 190 170 196 Q166 200 162 196 L156 176 Q152 156 144 140" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <ellipse cx="166" cy="196" rx="10" ry="8" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+        <path d="M78 248 Q74 280 72 320 Q70 360 68 390 Q66 400 70 406 L82 408 Q86 406 84 398 L86 320 Q88 280 90 248" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <path d="M110 248 Q112 280 114 320 Q116 360 118 390 Q120 400 124 406 L136 408 Q140 406 138 398 L134 320 Q128 280 122 248" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <ellipse cx="76" cy="410" rx="14" ry="7" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/><ellipse cx="130" cy="410" rx="14" ry="7" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+      </g>
+      <path id="aPath" d="" fill="none" stroke="var(--sky)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ah)" opacity=".6"/>
+      <rect x="68" y="10" width="64" height="66" rx="30" fill="transparent" cursor="pointer" onclick="pick('head')"/>
+      <rect x="84" y="74" width="32" height="20" rx="10" fill="transparent" cursor="pointer" onclick="pick('neck')"/>
+      <rect x="50" y="92" width="100" height="26" rx="12" fill="transparent" cursor="pointer" onclick="pick('shoulders')"/>
+      <rect x="62" y="118" width="76" height="48" rx="14" fill="transparent" cursor="pointer" onclick="pick('chest')"/>
+      <rect x="62" y="168" width="76" height="58" rx="14" fill="transparent" cursor="pointer" onclick="pick('belly')"/>
+      <rect x="18" y="140" width="36" height="68" rx="12" fill="transparent" cursor="pointer" onclick="pick('hands')"/>
+      <rect x="146" y="140" width="36" height="68" rx="12" fill="transparent" cursor="pointer" onclick="pick('hands')"/>
+      <rect x="64" y="248" width="72" height="148" rx="14" fill="transparent" cursor="pointer" onclick="pick('legs')"/>
+      <rect x="58" y="398" width="86" height="28" rx="12" fill="transparent" cursor="pointer" onclick="pick('feet')"/>
+    </svg>
+    <div class="atag" id="atag"></div>
+  </div></div>
+  <div class="action-col">
+    <div class="inst" id="inst"><div class="inst-h"><div class="inst-i" id="ii">🧘</div><div class="inst-t" id="it">اختاروا جزءاً من الجسم — أو اضغطوا ▶️</div></div><div class="inst-b" id="ib">اضغطوا على جزء في الرسم، أو شغّلوا مسحاً موجّهاً.\nفي كل جزء — نتوقف، نستكشف، وننتبه لما نشعر.</div><div id="ic"></div><div class="inst-n" id="in"></div></div>
+    <div class="ctrls"><button class="cb cb-p" id="pb" onclick="tog()">▶️ ابدأ المسح</button><button class="cb cb-n" id="nb" onclick="nxt()" style="display:none">⏭ التالي</button><button class="cb cb-r" onclick="rst()">🔄</button></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div></div>
+<div class="chips" id="chips"></div>
+<footer class="footer"><p>أداة مساعدة — ليست بديلاً عن العلاج المهني · *5486<br>الائتلاف الإسرائيلي للصدمات النفسية (ITC)</p></footer>
+</div>
+<script>
+var P=[
+  {id:'head',n:'الرأس',e:'🧠',cx:100,cy:44,tx:140,ty:10},
+  {id:'neck',n:'الرقبة',e:'🦒',cx:100,cy:84,tx:140,ty:68},
+  {id:'shoulders',n:'الكتفان',e:'💪',cx:100,cy:105,tx:145,ty:88},
+  {id:'chest',n:'الصدر والقلب',e:'❤️',cx:100,cy:142,tx:140,ty:120},
+  {id:'belly',n:'البطن',e:'🌀',cx:100,cy:198,tx:140,ty:180},
+  {id:'hands',n:'اليدان',e:'🤲',cx:34,cy:196,tx:140,ty:220},
+  {id:'legs',n:'الساقان',e:'🦵',cx:100,cy:320,tx:138,ty:290},
+  {id:'feet',n:'القدمان',e:'👣',cx:103,cy:410,tx:135,ty:380}
+];
+var G={};function W(a,s,p,t,b,c,d){if(!G[a])G[a]={};if(!G[a][s])G[a][s]={};G[a][s][p]={t:t,b:b,c:c,d:d}}
+// CHILD-STRESS
+W('child','stress','head','رأسي 🎩','هيا نكون محققين للرأس!\nماذا يحدث في الداخل؟ ضوضاء؟ ضغط؟\nالجبهة — مرتاحة أم مقطّبة؟\nنضع يداً على الجبهة ونشعر.','🔍 ماذا يخبرني رأسي الآن؟',10);
+W('child','stress','neck','الرقبة 🦒','نضع يداً على الرقبة.\nماذا نشعر؟ صلبة؟ ليّنة؟\nربما مشدودة كالسلحفاة؟\nندير ببطء — ونشعر ما يتغير.','🐢 الرقبة مشدودة أم مرتخية؟',10);
+W('child','stress','shoulders','الكتفان ⬆️','الكتفان — أين هما الآن؟\nللأعلى قرب الأذنين؟ أم للأسفل؟\nهيا نرفعهما عالياً — ونشعر.\nوالآن نحررهما — ما الفرق؟','🤔 الكتفان للأعلى أم للأسفل؟ ما الفرق؟',10);
+W('child','stress','chest','قلبي 💓','نضع يدين على القلب.\nماذا نسمع؟ سريع؟ بطيء؟\nالقلب يخبرنا كيف نشعر.\nنستمع إليه لحظة.','💓 القلب سريع أم بطيء؟ نستمع!',10);
+W('child','stress','belly','البطن 🎈','نضع يدين على البطن.\nالبطن ليّنة أم صلبة؟ دافئة أم باردة؟\nعندما نتنفس — ترتفع!\nنشعر بها ترتفع... وتنزل.','🎈 البطن ترتفع وتنزل — ماذا نشعر أيضاً؟',12);
+W('child','stress','hands','اليدان ⭐','ننظر إلى اليدين.\nمفتوحتان أم مغلقتان؟\nدافئتان أم باردتان؟ نضغط بقوة — ماذا نشعر؟\nنحرر — ما الذي تغيّر؟','🖐️ اليدان دافئتان أم باردتان؟ مفتوحتان أم قبضة؟',10);
+W('child','stress','legs','الساقان 🌳','هل نشعر بالساقين؟\nثقيلتان أم خفيفتان؟\nندوس بقوة على الأرض — ماذا نشعر؟\nالآن نرخي — ما الذي تغيّر؟','🦶 ثقيلتان أم خفيفتان؟ ماذا تقول الساقان؟',10);
+W('child','stress','feet','القدمان 👣','نحرّك أصابع القدمين.\nنشعر بالأرض؟\nباردة؟ دافئة؟ ناعمة؟\nكل إصبع يشعر بشيء مختلف!','👣 ماذا تشعر الأرض؟ باردة؟ دافئة؟ ناعمة؟',10);
+// CHILD-ALARM
+W('child','alarm','head','الرأس الآن 🪖','رأسنا بأمان.\nنضع يدين على الرأس — ماذا نشعر؟\nدافئ؟ نبض؟ وخز؟\nنشعر باليدين على الرأس — هذا يهدئ.','🪖 يدان على الرأس — دافئ؟ نبض؟',8);
+W('child','alarm','neck','الرقبة الآن 😊','الرقبة أحياناً تتشنج عندما نخاف.\nنضع يداً — ماذا نشعر؟ صلبة؟ ليّنة؟\nنهز الرأس نعم... نعم... ونشعر ما يتغير.','😊 الرقبة صلبة أم ليّنة؟ ماذا يحدث عندما نهز؟',8);
+W('child','alarm','shoulders','الكتفان الآن 💪','الكتفان ارتفعتا؟ هذا ما يحدث عندما نخاف!\nنشعر — قريبتان من الأذنين؟\nننزّلهما مع الزفير ونشعر بالفرق.','💪 الكتفان قرب الأذنين؟ ننزّلهما ونشعر!',8);
+W('child','alarm','chest','القلب الآن 💓','القلب يدق بسرعة! هذا طبيعي!\nنضع يدين ونشعر — سريع جداً!\nمع كل نَفَس... نتحقق: لا يزال سريعاً؟\nربما أقل قليلاً؟','💓 كم سريع القلب يدق؟ نعدّ!',10);
+W('child','alarm','belly','البطن الآن ⛰️','البطن أحياناً تعمل "عُقَداً" عندما نخاف.\nنضع يدين — ماذا نشعر؟\nصلبة؟ فراشات؟ نتنفس للبطن...\nما الذي يتغير؟','⛰️ هل هناك عُقَد في البطن؟ فراشات؟',10);
+W('child','alarm','hands','اليدان الآن ✊','يداينا — قبضة أم مفتوحتان؟\nربما ترتجفان قليلاً؟ هذا عادي!\nنضغط بقوة ونحرر.\nماذا تشعر اليدان الآن؟','✊ اليدان ترتجفان؟ نضغط ونحرر — ماذا حدث؟',8);
+W('child','alarm','legs','الساقان الآن 🦶','الساقان ربما تريدان الهرب — هذا جسمنا!\nندوس بقوة على الأرض.\nنشعر بالقوة؟\nالساقان هنا. نحن هنا.','🦶 الساقان تريدان الهرب؟ ندوس ونشعر!',8);
+W('child','alarm','feet','القدمان الآن 👣','القدمان على الأرض.\nنضغط — ماذا نشعر؟\nأرض! ثبات!\nنحرّك الأصابع — 1، 2، 3، 4، 5.','👣 نضغط على الأرض — ماذا نشعر؟',8);
+// TEEN-STRESS
+W('teen','stress','head','الرأس 🧠','وجّهوا الانتباه إلى الرأس.\nماذا تلاحظون؟ ضغط؟ ثقل؟ أفكار متسارعة؟\nأين بالضبط — الجبهة؟ الصدغين؟ مؤخرة الرأس؟\nفقط لاحظوا. بدون تغيير.','🔍 ماذا تشعرون في الرأس؟ أين بالضبط؟',12);
+W('teen','stress','neck','الرقبة 🔄','الرقبة — أحد أول الأماكن التي تشعر بالتوتر.\nماذا هناك؟ تصلب؟ ألم؟ تيبّس؟\nأديروا ببطء — أين تشعرون بمقاومة؟','🔄 أين في الرقبة هناك مقاومة؟ تيبّس؟',10);
+W('teen','stress','shoulders','الكتفان ⬆️','الكتفان — أين هما الآن؟\nللأعلى؟ مشدودتان؟ واحدة أكثر من الأخرى؟\nارفعوا... وأنزلوا.\nما الفرق بين "مشدود" و"محرر"؟','⬆️ الكتفان مشدودتان؟ ارفعوا وحرروا — ما الفرق؟',12);
+W('teen','stress','chest','الصدر ❤️','يد على الصدر.\nالتنفس — سطحي؟ عميق؟ سريع؟\nهل هناك ضيق؟ ضغط؟\nفقط لاحظوا. الجسم يتكلم.','❤️ التنفس سطحي أم عميق؟ هل هناك ضغط؟',12);
+W('teen','stress','belly','البطن 🌊','يدان على البطن.\nماذا تشعرون؟ توتر؟ فراغ؟ فراشات؟\nالبطن تتحرك مع التنفس؟ كم؟\nفقط فضول — بدون حكم.','🌊 ماذا في البطن؟ توتر؟ فراغ؟ كم تتحرك؟',12);
+W('teen','stress','hands','اليدان 🤲','انظروا إلى اليدين.\nقبضة؟ مفتوحتان؟ ترتجفان؟\nباردتان؟ دافئتان؟ اشعروا بالدم في الأصابع.\nافتحوا... أغلقوا... ما الفرق؟','🤲 اليدان باردتان؟ دافئتان؟ مفتوحتان؟ مغلقتان؟',10);
+W('teen','stress','legs','الساقان 💪','الساقان — ماذا تقولان؟\nمشدودتان؟ تريدان التحرك؟ ثقيلتان؟\nشدوا كل شيء... 5 ثوانٍ... وحرروا.\nلاحظوا الشعور بعد التحرير.','💪 مشدودتان؟ ثقيلتان؟ شدوا وحرروا — ما الفرق؟',12);
+W('teen','stress','feet','القدمان 👣','اضغطوا القدمين على الأرض.\nماذا تشعرون؟ لمس؟ برودة؟ دفء؟\nأين الثقل — الكعب؟ الأصابع؟\nهذا هو الـهنا-والآن.','👣 ماذا تشعرون في الأرض؟ أين الثقل؟',10);
+// ADULT-STRESS
+W('adult','stress','head','الرأس والوجه 🧠','وجّهوا الانتباه للجبهة، الصدغين، الفكين.\nأين يوجد توتر؟ أين يوجد ضغط؟\nالفك — مغلق؟ يضغط؟\nالشفاه — مضغوطة؟\nفقط فضول — بدون تغيير.','🔍 الجبهة — الفكين — الشفاه: ماذا نجد؟',15);
+W('adult','stress','neck','الرقبة والحلق 🌬️','الرقبة — تحمل توتراً متراكماً عبر ساعات.\nماذا تشعرون؟ تيبّس؟ ألم نقطي؟\nأين بالضبط — خلف؟ جوانب؟ حلق؟\nأيضاً الحلق — هل هناك شعور بالاختناق؟','🌬️ الرقبة — خلف، جوانب، حلق: ماذا هناك؟',14);
+W('adult','stress','shoulders','الكتفان والعنق 🧥','الكتفان — واحد من الأماكن التي تحمل الأكثر.\nارفعوا سنتيمتراً — وحرروا.\nما الفرق بين اليمين واليسار؟\nأين أكثر شداً؟ أين أكثر حرية؟','🧥 يمين ≠ يسار؟ أين أكثر توتراً؟ أقل؟',14);
+W('adult','stress','chest','الصدر والحجاب الحاجز 🫁','الصدر — ماذا يحدث هناك الآن؟\nالتنفس — سطحي؟ محدود؟ حر؟\nهل هناك ضيق؟ ضغط؟ أم فراغ؟\nلاحظوا بلطف كل إحساس يأتي.','🫁 التنفس محدود؟ حر؟ ماذا تشعرون؟',16);
+W('adult','stress','belly','البطن 🌊','البطن — مخزن المشاعر.\nيدان على البطن: ماذا تشعرون؟\nتوتر؟ كُتل؟ فراغ؟ دفء؟\nالبطن تتحرك مع التنفس؟ كم؟','🌊 البطن — توتر؟ دفء؟ فراغ؟ كم تتحرك؟',18);
+W('adult','stress','hands','اليدان وكفوف اليدين ✋','امسحوا من الكتفين حتى أطراف الأصابع.\nأين تشعرون؟ أين لا يوجد إحساس؟\nكفوف اليدين — دافئتان؟ باردتان؟ رطبتان؟\nكل يد مختلفة؟','✋ نمسح كتف→أصابع: أين نشعر؟ أين لا؟',14);
+W('adult','stress','legs','الفخذان حتى الساقين 🦵','امسحوا من الفخذين للأسفل.\nأين يوجد توتر؟ أين يوجد ثقل؟\nالركبتان — مقفلتان؟ مرتخيتان؟\nالساقان — دافئتان؟ باردتان؟','🦵 مسح فخذين→ساقين: توتر؟ ثقل؟ حرارة؟',14);
+W('adult','stress','feet','القدمان 🌍','اضغطوا القدمين على الأرض.\nماذا تشعرون؟ ضغط؟ دفء؟ برودة؟\nأين الثقل — الكعب؟ القوس؟ الأصابع؟\nهذه مرساتكم — هنا والآن.','🌍 الثقل: كعب؟ قوس؟ أصابع؟ — هذه المرساة',14);
+// ELDER-STRESS
+W('elder','stress','head','الرأس والوجه 🧠','وجّهوا الانتباه للرأس — بلطف.\nالجبهة — هل هناك تجاعيد توتر؟\nالفك — مشدود؟\nدعوا الوجه يسترخي — ببطء، بدون مجهود.','🧘 الجبهة، الفك، الشفاه — مشدودة؟ مرتخية؟',16);
+W('elder','stress','neck','الرقبة 🌬️','الرقبة — ربما تؤلم، ربما متيبّسة.\nلا تجبروا حركة.\nفقط لاحظوا: ماذا تشعرون؟\nحتى هزة صغيرة — يميناً... يساراً.','🌬️ الرقبة — ماذا تشعر؟ بلطف، بدون إجبار',14);
+W('elder','stress','shoulders','الكتفان 🧥','الكتفان — حملتا سنوات من الخبرة.\nماذا تشعرون فيهما الآن؟ ثقل؟ توتر؟\nحاولوا أن تزفروا ودعوا الكتفين تنزلان ملليمتراً.\nما الذي يتغير؟','🧥 الكتفان — ماذا تحملان الآن؟',14);
+W('elder','stress','chest','الصدر والقلب ❤️','يد على الصدر — براحة.\nتشعرون بالقلب؟ بالتنفس؟\nالتنفس — سطحي؟ عميق؟\nدعوه يكون كما هو.','❤️ التنفس كما هو — ماذا تشعرون؟',16);
+W('elder','stress','belly','البطن 🌊','يدان على البطن.\nماذا تشعرون؟ توتر؟ دفء؟ فراغ؟\nالبطن تتحرك مع التنفس؟\nفقط الشعور — بدون حكم، بدون تصحيح.','🌊 البطن — ماذا تشعر؟ فقط الشعور.',16);
+W('elder','stress','hands','اليدان ✋','اليدان — ماذا تشعران؟\nدافئتان؟ باردتان؟ مؤلمتان؟ متيبّستان؟\nافركوا بلطف كفاً واحدة.\nما الذي يتغير؟','✋ اليدان — دافئتان؟ باردتان؟ افركوا بلطف',14);
+W('elder','stress','legs','الساقان 🦵','الساقان — ماذا تشعران؟\nثقيلتان؟ متعبتان؟ مؤلمتان؟\nإذا جالسون — اضغطوا الساقين على الأرض.\nتشعرون بالثبات؟','🦵 الساقان — اضغطوا على الأرض. ماذا تشعرون؟',14);
+W('elder','stress','feet','القدمان 🌍','القدمان — دافئتان؟ باردتان؟\nحرّكوا الأصابع — واحدة واحدة.\nكل إصبع — يشعر.\nهذه مرساتكم.','🌍 كل إصبع يشعر — هذه مرساتكم',14);
+// Remaining combos use same structure pattern
+var combos=[['child','sleep'],['child','calm'],['teen','alarm'],['teen','sleep'],['teen','calm'],['adult','alarm'],['adult','sleep'],['adult','calm'],['elder','alarm'],['elder','sleep'],['elder','calm']];
+var defContent={
+  head:{t:'الرأس 🧠',b:'وجّهوا الانتباه للرأس.\nماذا تلاحظون هناك؟ ثقل؟ خفة؟ دفء؟\nالجبهة — العينان — الفك.\nفقط لاحظوا.',c:'🔍 ماذا يشعر الرأس؟',d:12},
+  neck:{t:'الرقبة 🦒',b:'الرقبة — أديروا ببطء.\nماذا تشعرون؟ أين مريح؟ أين أقل؟\nكل جهة مختلفة.',c:'🔄 أين مريح؟ أين أقل؟',d:10},
+  shoulders:{t:'الكتفان 💪',b:'الكتفان — لاحظوهما.\nمرتفعتان؟ منخفضتان؟ مشدودتان؟\nارفعوا وحرروا.\nما الفرق؟',c:'⬆️ ارفعوا وحرروا — ما الفرق؟',d:10},
+  chest:{t:'الصدر والقلب ❤️',b:'يد على الصدر.\nماذا تشعرون تحت اليد؟\nنبض؟ دفء؟ حركة؟\nالقلب دائماً هناك.',c:'❤️ ماذا تشعرون تحت اليد؟',d:12},
+  belly:{t:'البطن 🌀',b:'يدان على البطن.\nالبطن تتحرك مع التنفس.\nكم؟ قليلاً؟ كثيراً؟\nفقط نلاحظ.',c:'🌀 البطن تتحرك من تلقاء نفسها!',d:12},
+  hands:{t:'اليدان 🤲',b:'انظروا إلى اليدين.\nماذا تشعران الآن؟\nافركوا الكفين 10 ثوانٍ.\nتوقفوا — ماذا تشعرون؟',c:'✨ افركوا وتوقفوا — ماذا تشعرون؟',d:10},
+  legs:{t:'الساقان 🦵',b:'الساقان — ماذا تقولان؟\nثقيلتان؟ خفيفتان؟ دافئتان؟\nادوسوا على الأرض.\nاشعروا بالثبات.',c:'💪 ادوسوا واشعروا بالأرض',d:10},
+  feet:{t:'القدمان 👣',b:'القدمان على الأرض.\nماذا تشعرون؟ أرض؟ حرارة؟\nحرّكوا الأصابع.\nأنتم هنا.',c:'👣 أنتم هنا — ماذا تشعرون؟',d:10}
+};
+combos.forEach(function(c){var a=c[0],s=c[1];P.forEach(function(p){if(!G[a]||!G[a][s]||!G[a][s][p.id]){var d=defContent[p.id];W(a,s,p.id,d.t,d.b,d.c,d.d)}})});
+
+var age='child',sit='stress',cur=null,idx=-1,run=false,tm=null,ct=null,dn=new Set();
+(function(){mD();mC()})();
+function sA(a,b){age=a;document.querySelectorAll('.sel-row:not(.sel-sit) .sel-btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(cur)sG(cur)}
+function sS(s,b){sit=s;document.querySelectorAll('.sel-sit .sel-btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(cur)sG(cur)}
+function pick(id){
+  cur=id;idx=P.findIndex(function(x){return x.id===id});
+  document.querySelectorAll('.glow').forEach(function(g){g.classList.remove('on')});
+  var gl=document.getElementById('g-'+id);if(gl)gl.classList.add('on');
+  var p=P.find(function(x){return x.id===id});
+  document.getElementById('aPath').setAttribute('d','M'+p.tx+','+p.ty+' Q'+(p.tx-15)+','+(p.cy-8)+' '+(p.cx+22)+','+p.cy);
+  var tag=document.getElementById('atag');tag.classList.add('show');
+  var sc=document.getElementById('bw').querySelector('svg').getBoundingClientRect().width/200;
+  tag.style.left=(p.tx*sc)+'px';tag.style.top=((p.ty-12)*sc)+'px';
+  tag.innerHTML=p.e+' '+p.n;sG(id);uC();
+}
+function sG(id){var g=G[age]&&G[age][sit]&&G[age][sit][id];if(!g)return;var p=P.find(function(x){return x.id===id});document.getElementById('inst').classList.remove('breathe');document.getElementById('ii').textContent=p.e;document.getElementById('it').textContent=g.t;document.getElementById('ib').textContent=g.b;document.getElementById('in').textContent='';document.getElementById('ic').innerHTML='<div class="inst-c">'+g.c+'</div>';setTimeout(function(){document.getElementById('inst').classList.add('breathe')},300)}
+function tog(){if(run){run=false;clearTimeout(tm);clearInterval(ct);document.getElementById('pb').textContent='▶️ استمرار';document.getElementById('in').textContent='';return}run=true;idx=-1;dn.clear();document.querySelectorAll('.glow').forEach(function(g){g.classList.remove('on')});document.getElementById('pb').textContent='⏸ توقف';document.getElementById('nb').style.display='inline-block';mD();uC();nxt()}
+function nxt(){clearTimeout(tm);clearInterval(ct);idx++;if(idx>=P.length){fin();return}var p=P[idx];pick(p.id);dn.add(p.id);mD();uC();var g=G[age]&&G[age][sit]&&G[age][sit][p.id];var dur=g?g.d:10;var rem=dur;document.getElementById('in').textContent=rem;ct=setInterval(function(){rem--;document.getElementById('in').textContent=rem>0?rem:'✨';if(rem<=0)clearInterval(ct)},1000);tm=setTimeout(function(){if(run)nxt()},dur*1000)}
+function fin(){run=false;clearTimeout(tm);clearInterval(ct);document.getElementById('pb').textContent='▶️ من جديد';document.getElementById('nb').style.display='none';document.getElementById('aPath').setAttribute('d','');document.getElementById('atag').classList.remove('show');document.getElementById('ii').textContent='🌟';document.getElementById('it').textContent='المسح اكتمل!';var msgs={child:'أحسنتم! مسحنا كل الجسم!\nكيف يشعر الجسم الآن؟ ما الذي تغيّر؟',teen:'المسح انتهى.\nلاحظتم شيئاً مفاجئاً؟ شيئاً لم تتوقعوه?\nالجسم دائماً يتكلم — الآن تعرفون كيف تستمعون.',adult:'المسح انتهى.\nخذوا لحظة لتشعروا بالجسم كله — كوحدة واحدة.\nما الذي تغيّر من البداية؟',elder:'المسح انتهى.\nجسمكم — حكيم، مخضرم، حي.\nخذوا لحظة لتشكروه.'};document.getElementById('ib').textContent=msgs[age]||msgs.adult;document.getElementById('ic').innerHTML='<div class="inst-c">🙏 نَفَس أخير... شهيق... وزفير...</div>';document.getElementById('in').textContent='';mD();toast('🌟 مسح كامل!')}
+function rst(){run=false;clearTimeout(tm);clearInterval(ct);cur=null;idx=-1;dn.clear();document.getElementById('pb').textContent='▶️ ابدأ المسح';document.getElementById('nb').style.display='none';document.querySelectorAll('.glow').forEach(function(g){g.classList.remove('on')});document.getElementById('aPath').setAttribute('d','');document.getElementById('atag').classList.remove('show');document.getElementById('ii').textContent='🧘';document.getElementById('it').textContent='اختاروا جزءاً من الجسم — أو اضغطوا ▶️';document.getElementById('ib').textContent='اضغطوا على جزء في الرسم، أو شغّلوا مسحاً موجّهاً.\nفي كل جزء — نتوقف، نستكشف، وننتبه لما نشعر.';document.getElementById('ic').innerHTML='';document.getElementById('in').textContent='';document.getElementById('inst').classList.remove('breathe');mD();uC()}
+function mD(){var h='';P.forEach(function(p,i){var c='dt';if(i===idx)c+=' now';else if(dn.has(p.id))c+=' dn';h+='<div class="'+c+'"></div>'});document.getElementById('dots').innerHTML=h}
+function mC(){var h='';P.forEach(function(p){h+='<button class="ch" data-c="'+p.id+'" onclick="pick(\''+p.id+'\')">'+p.e+' '+p.n+'</button>'});document.getElementById('chips').innerHTML=h}
+function uC(){document.querySelectorAll('.ch').forEach(function(c){var id=c.dataset.c;c.classList.toggle('sl',id===cur);c.classList.toggle('ok',dn.has(id)&&id!==cur)})}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400)}
+</script>
+</body>
+</html>
